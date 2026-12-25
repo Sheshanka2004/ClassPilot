@@ -1,0 +1,10 @@
+{
+  "name": "ClassPilot — Tutor Management",
+  "short_name": "ClassPilot",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#182b4b",
+  "description": "Student, attendance and fee management for tutors and coaching centres.",
+  "icons": []
+}

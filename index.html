@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#182b4b">
+<meta name="description" content="ClassPilot — simple student, attendance and fee management for tutors and coaching centres.">
+<link rel="manifest" href="manifest.json">
+<title>ClassPilot — Tutor Management</title>
+<style>
+:root{--navy:#182b4b;--blue:#315efb;--ink:#18243a;--muted:#68758a;--bg:#f4f7fb;--line:#e5eaf2;--green:#12805c;--red:#c04444;--amber:#a86b12;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;gap:11px;align-items:center;padding:0 9px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,#8da8ff,#4b68ed);display:grid;place-items:center;font-weight:900;font-size:20px}.brand strong{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:#aebbd0;font-size:11px;margin-top:1px}.nav{display:grid;gap:7px}.nav button{background:transparent;color:#c8d3e5;text-align:left;padding:12px 13px;border-radius:11px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#2a4064;color:#fff}.nav .ico{width:20px;text-align:center}.side-note{margin-top:auto;border:1px solid #3b5072;border-radius:13px;padding:13px;color:#c6d2e4;font-size:12px}.side-note b{color:#fff;display:block;margin-bottom:5px}
+main{min-width:0;padding:28px clamp(16px,3vw,38px) 45px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:27px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);font-weight:700}.topbar h1{font-size:27px;margin:4px 0 0;letter-spacing:-.7px}.top-actions{display:flex;align-items:center;gap:10px}.lang, .secondary{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink)}.primary{background:var(--blue);color:#fff;border-radius:10px;padding:11px 15px;font-weight:650;box-shadow:0 5px 12px #315efb22}.primary:hover{filter:brightness(.96)}.secondary:hover{background:#f8faff}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:19px}.metric{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px 18px;box-shadow:0 3px 12px #1c315008}.metric .label{font-size:12px;color:var(--muted);font-weight:600}.metric .value{font-size:27px;font-weight:750;letter-spacing:-.8px;margin:7px 0 3px}.metric .hint{font-size:11px;color:var(--muted)}.metric .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--blue)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 3px 12px #1c315008}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h2{font-size:16px;margin:0}.muted{color:var(--muted)}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.85fr);gap:15px}.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{border:1px solid var(--line);background:#fbfcff;border-radius:12px;padding:14px;text-align:left;color:var(--ink)}.quick span{display:block;font-size:20px;margin-bottom:7px}.quick b{display:block;font-size:13px}.quick small{color:var(--muted);font-size:11px}.activity{display:grid;gap:13px}.activity-row{display:flex;align-items:center;gap:11px}.avatar{width:35px;height:35px;border-radius:11px;background:#edf1ff;color:#3557d6;display:grid;place-items:center;font-weight:700}.activity-row b{font-size:13px;display:block}.activity-row small{font-size:11px;color:var(--muted)}
+.section{display:none}.section.active{display:block}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.search{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;min-width:220px;outline:none}.search:focus,input:focus,select:focus{border-color:#8099ff;box-shadow:0 0 0 3px #315efb15;outline:none}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f9fbfe;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.55px}tr:last-child td{border-bottom:0}.status{padding:5px 8px;border-radius:20px;font-size:11px;font-weight:700}.paid{background:#e7f6ef;color:var(--green)}.due{background:#fff3df;color:var(--amber)}.present{background:#e7f6ef;color:var(--green)}.absent{background:#ffeded;color:var(--red)}.row-actions{display:flex;gap:6px}.mini{padding:6px 8px;border-radius:7px;background:#f0f3fa;color:#34435a;font-size:11px}.empty{text-align:center;padding:35px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:650;color:#536178}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;color:var(--ink)}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.modal-backdrop{position:fixed;inset:0;background:#101b2f88;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal-backdrop.open{display:flex}.modal{background:#fff;width:min(520px,100%);border-radius:17px;padding:22px;box-shadow:0 20px 70px #07152c55}.modal h2{margin:0 0 17px;font-size:19px}.modal-close{float:right;background:#f0f2f7;border-radius:8px;padding:5px 9px}.notice{padding:12px 14px;background:#f0f5ff;border:1px solid #dce6ff;border-radius:11px;color:#40547c;font-size:12px;margin-top:15px}.footer{font-size:11px;color:var(--muted);margin-top:18px;text-align:center}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px}.brand{padding:0 5px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.side-note{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}main{padding-top:20px}}
+@media(max-width:520px){.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:space-between}.topbar h1{font-size:23px}.cards{gap:9px}.metric{padding:13px}.metric .value{font-size:23px}.form-grid{grid-template-columns:1fr}.quick-actions{grid-template-columns:1fr 1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">C</div><div><strong>ClassPilot</strong><small data-i18n="tagline">Tutor management, simplified</small></div></div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span><span data-i18n="dashboard">Dashboard</span></button>
+    <button data-page="students"><span class="ico">♙</span><span data-i18n="students">Students</span></button>
+    <button data-page="attendance"><span class="ico">✓</span><span data-i18n="attendance">Attendance</span></button>
+    <button data-page="fees"><span class="ico">₹</span><span data-i18n="fees">Fees</span></button>
+  </nav>
+  <div class="side-note"><b data-i18n="pilot">Pilot version</b><span data-i18n="pilotNote">Your data stays in this browser on this device. Export backups regularly.</span></div>
+</aside>
+<main>
+  <header class="topbar">
+    <div><div class="eyebrow" data-i18n="workspace">YOUR WORKSPACE</div><h1 id="pageTitle" data-i18n="welcome">Good afternoon</h1></div>
+    <div class="top-actions">
+      <select class="lang" id="language" aria-label="Language"><option value="en">English</option><option value="bn">বাংলা</option><option value="hi">हिन्दी</option></select>
+      <button class="secondary" id="exportBtn">↓ <span data-i18n="export">Export data</span></button>
+      <button class="primary" id="addTop">＋ <span data-i18n="addStudent">Add student</span></button>
+    </div>
+  </header>
+  <section id="dashboard" class="section active">
+    <div class="cards">
+      <div class="metric"><div class="label" data-i18n="totalStudents">TOTAL STUDENTS</div><div class="value" id="totalStudents">0</div><div class="hint"><span class="dot"></span><span data-i18n="activeLearners">Learners in your records</span></div></div>
+      <div class="metric"><div class="label" data-i18n="presentToday">PRESENT TODAY</div><div class="value" id="presentToday">0</div><div class="hint" data-i18n="attendanceMarked">Attendance marked today</div></div>
+      <div class="metric"><div class="label" data-i18n="feesCollected">FEES COLLECTED</div><div class="value" id="feesCollected">₹0</div><div class="hint" data-i18n="allTime">Recorded payments (all time)</div></div>
+      <div class="metric"><div class="label" data-i18n="feesDue">FEES DUE</div><div class="value" id="feesDue">₹0</div><div class="hint" data-i18n="estimatedDues">Based on monthly fee records</div></div>
+    </div>
+    <div class="dashboard-grid">
+      <div class="panel"><div class="panel-head"><h2 data-i18n="quickActions">Quick actions</h2><span class="muted" style="font-size:11px" data-i18n="getThingsDone">Get things done</span></div>
+        <div class="quick-actions">
+          <button class="quick" data-action="student"><span>＋</span><b data-i18n="addNewStudent">Add a new student</b><small data-i18n="createProfile">Create a student profile</small></button>
+          <button class="quick" data-action="attendance"><span>✓</span><b data-i18n="markAttendance">Mark attendance</b><small data-i18n="dailyRegister">Open today's register</small></button>
+          <button class="quick" data-action="payment"><span>₹</span><b data-i18n="recordPayment">Record a payment</b><small data-i18n="updateFee">Update fee records</small></button>
+          <button class="quick" data-action="students"><span>♙</span><b data-i18n="viewStudents">View students</b><small data-i18n="searchProfiles">Search and manage profiles</small></button>
+        </div>
+      </div>
+      <div class="panel"><div class="panel-head"><h2 data-i18n="recentStudents">Recent students</h2><button class="mini" data-goto="students" data-i18n="viewAll">View all</button></div><div class="activity" id="recentList"><div class="empty" data-i18n="noStudents">No students yet. Add your first student to get started.</div></div></div>
+    </div>
+    <div class="notice" data-i18n="localNotice">Prototype notice: this version stores data only in this browser. It does not sync across devices or send messages to parents.</div>
+  </section>
+  <section id="students" class="section">
+    <div class="toolbar"><input class="search" id="studentSearch" placeholder="Search by name, class or phone"><button class="primary" id="addStudentBtn">＋ <span data-i18n="addStudent">Add student</span></button></div>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="studentName">Student</th><th data-i18n="class">Class / Batch</th><th data-i18n="guardianPhone">Guardian phone</th><th data-i18n="monthlyFee">Monthly fee</th><th data-i18n="status">Status</th><th data-i18n="actions">Actions</th></tr></thead><tbody id="studentsBody"></tbody></table></div>
+  </section>
+  <section id="attendance" class="section">
+    <div class="toolbar"><div><h2 style="margin:0 0 4px;font-size:17px" data-i18n="attendanceRegister">Attendance register</h2><span class="muted" style="font-size:12px" data-i18n="chooseDate">Choose a date and mark each student's status.</span></div><input type="date" id="attendanceDate" class="search"></div>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="studentName">Student</th><th data-i18n="class">Class / Batch</th><th data-i18n="attendanceStatus">Attendance status</th><th data-i18n="actions">Actions</th></tr></thead><tbody id="attendanceBody"></tbody></table></div>
+  </section>
+  <section id="fees" class="section">
+    <div class="toolbar"><div><h2 style="margin:0 0 4px;font-size:17px" data-i18n="feeRegister">Fee register</h2><span class="muted" style="font-size:12px" data-i18n="feeSubtitle">Review monthly fees and record payments.</span></div><button class="primary" id="recordPaymentBtn">＋ <span data-i18n="recordPayment">Record a payment</span></button></div>
+    <div class="table-wrap"><table><thead><tr><th data-i18n="studentName">Student</th><th data-i18n="monthlyFee">Monthly fee</th><th data-i18n="paidThisMonth">Paid this month</th><th data-i18n="balance">Balance</th><th data-i18n="actions">Actions</th></tr></thead><tbody id="feesBody"></tbody></table></div>
+  </section>
+  <div class="footer">ClassPilot • <span data-i18n="madeFor">Made for independent tutors and coaching centres</span> • v0.1</div>
+</main>
+</div>
+<div class="modal-backdrop" id="studentModal"><div class="modal"><button class="modal-close" data-close>✕</button><h2 data-i18n="addStudentTitle">Add student</h2>
+<form id="studentForm"><div class="form-grid">
+<div class="field"><label data-i18n="fullName">Student full name *</label><input id="sName" required maxlength="80"></div>
+<div class="field"><label data-i18n="classBatch">Class / batch *</label><input id="sClass" required maxlength="50"></div>
+<div class="field"><label data-i18n="guardianName">Parent / guardian name</label><input id="sGuardian" maxlength="80"></div>
+<div class="field"><label data-i18n="phoneNumber">Guardian phone</label><input id="sPhone" inputmode="tel" maxlength="20"></div>
+<div class="field"><label data-i18n="monthlyFeeRupees">Monthly fee (₹)</label><input id="sFee" type="number" min="0" max="1000000" value="0"></div>
+<div class="field"><label data-i18n="startDate">Joining date</label><input id="sDate" type="date"></div>
+</div><div class="form-actions"><button type="button" class="secondary" data-close data-i18n="cancel">Cancel</button><button class="primary" type="submit" data-i18n="saveStudent">Save student</button></div></form></div></div>
+<div class="modal-backdrop" id="paymentModal"><div class="modal"><button class="modal-close" data-close>✕</button><h2 data-i18n="recordPaymentTitle">Record payment</h2>
+<form id="paymentForm"><div class="form-grid">
+<div class="field"><label data-i18n="student">Student *</label><select id="pStudent" required></select></div>
+<div class="field"><label data-i18n="amount">Amount (₹) *</label><input id="pAmount" type="number" min="1" required></div>
+<div class="field"><label data-i18n="paymentDate">Payment date</label><input id="pDate" type="date" required></div>
+<div class="field"><label data-i18n="paymentMethod">Payment method</label><select id="pMethod"><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank transfer">Bank transfer</option><option value="Other">Other</option></select></div>
+</div><div class="form-actions"><button type="button" class="secondary" data-close data-i18n="cancel">Cancel</button><button class="primary" type="submit" data-i18n="savePayment">Save payment</button></div></form></div></div>
+<script>
+const translations={
+en:{tagline:"Tutor management, simplified",dashboard:"Dashboard",students:"Students",attendance:"Attendance",fees:"Fees",pilot:"Pilot version",pilotNote:"Your data stays in this browser on this device. Export backups regularly.",workspace:"YOUR WORKSPACE",welcome:"Good afternoon",export:"Export data",addStudent:"Add student",totalStudents:"TOTAL STUDENTS",activeLearners:"Learners in your records",presentToday:"PRESENT TODAY",attendanceMarked:"Attendance marked today",feesCollected:"FEES COLLECTED",allTime:"Recorded payments (all time)",feesDue:"FEES DUE",estimatedDues:"Estimated monthly dues",quickActions:"Quick actions",getThingsDone:"Get things done",addNewStudent:"Add a new student",createProfile:"Create a student profile",markAttendance:"Mark attendance",dailyRegister:"Open today's register",recordPayment:"Record a payment",updateFee:"Update fee records",viewStudents:"View students",searchProfiles:"Search and manage profiles",recentStudents:"Recent students",viewAll:"View all",noStudents:"No students yet. Add your first student to get started.",localNotice:"Prototype notice: data is stored only in this browser. It does not sync across devices or send messages to parents.",studentName:"Student",class:"Class / Batch",guardianPhone:"Guardian phone",monthlyFee:"Monthly fee",status:"Status",actions:"Actions",attendanceRegister:"Attendance register",chooseDate:"Choose a date and mark each student's status.",attendanceStatus:"Attendance status",feeRegister:"Fee register",feeSubtitle:"Review monthly fees and record payments.",paidThisMonth:"Paid this month",balance:"Balance",madeFor:"Made for independent tutors and coaching centres",addStudentTitle:"Add student",fullName:"Student full name *",classBatch:"Class / batch *",guardianName:"Parent / guardian name",phoneNumber:"Guardian phone",monthlyFeeRupees:"Monthly fee (₹)",startDate:"Joining date",cancel:"Cancel",saveStudent:"Save student",recordPaymentTitle:"Record payment",student:"Student *",amount:"Amount (₹) *",paymentDate:"Payment date",paymentMethod:"Payment method",savePayment:"Save payment",paid:"Active",due:"Fee due",edit:"Edit",delete:"Delete",present:"Present",absent:"Absent",unmarked:"Not marked",markPresent:"Present",markAbsent:"Absent",noRecords:"No records found.",noStudentsAttendance:"Add students first to take attendance.",noStudentsPayment:"Add a student before recording a payment.",confirmDelete:"Delete this student and related local records?",saved:"Saved successfully.",exported:"Backup exported.",selectStudent:"Select a student",cash:"Cash",upi:"UPI",bank:"Bank transfer",other:"Other"},
+bn:{tagline:"শিক্ষক পরিচালনা, এখন সহজ",dashboard:"ড্যাশবোর্ড",students:"শিক্ষার্থী",attendance:"উপস্থিতি",fees:"ফি",pilot:"পরীক্ষামূলক সংস্করণ",pilotNote:"আপনার তথ্য এই ডিভাইসের ব্রাউজারেই থাকে। নিয়মিত ব্যাকআপ নিন।",workspace:"আপনার ওয়ার্কস্পেস",welcome:"শুভ অপরাহ্ন",export:"তথ্য রপ্তানি",addStudent:"শিক্ষার্থী যোগ করুন",totalStudents:"মোট শিক্ষার্থী",activeLearners:"আপনার তালিকার শিক্ষার্থী",presentToday:"আজ উপস্থিত",attendanceMarked:"আজকের উপস্থিতি",feesCollected:"মোট ফি আদায়",allTime:"রেকর্ড করা মোট পেমেন্ট",feesDue:"বকেয়া ফি",estimatedDues:"আনুমানিক মাসিক বকেয়া",quickActions:"দ্রুত কাজ",getThingsDone:"সহজে কাজ সম্পন্ন করুন",addNewStudent:"নতুন শিক্ষার্থী যোগ",createProfile:"শিক্ষার্থীর প্রোফাইল তৈরি",markAttendance:"উপস্থিতি নিন",dailyRegister:"আজকের উপস্থিতি তালিকা",recordPayment:"পেমেন্ট নথিভুক্ত করুন",updateFee:"ফি রেকর্ড আপডেট",viewStudents:"শিক্ষার্থী দেখুন",searchProfiles:"প্রোফাইল খুঁজুন ও পরিচালনা করুন",recentStudents:"সাম্প্রতিক শিক্ষার্থী",viewAll:"সব দেখুন",noStudents:"এখনও কোনো শিক্ষার্থী নেই। প্রথম শিক্ষার্থী যোগ করুন।",localNotice:"পরীক্ষামূলক সংস্করণ: তথ্য শুধু এই ব্রাউজারে থাকে। অন্য ডিভাইসে সিঙ্ক হয় না এবং অভিভাবকদের বার্তা পাঠায় না।",studentName:"শিক্ষার্থী",class:"শ্রেণি / ব্যাচ",guardianPhone:"অভিভাবকের ফোন",monthlyFee:"মাসিক ফি",status:"অবস্থা",actions:"কাজ",attendanceRegister:"উপস্থিতির তালিকা",chooseDate:"তারিখ বেছে নিয়ে উপস্থিতি চিহ্নিত করুন।",attendanceStatus:"উপস্থিতির অবস্থা",feeRegister:"ফি রেজিস্টার",feeSubtitle:"মাসিক ফি দেখুন এবং পেমেন্ট নথিভুক্ত করুন।",paidThisMonth:"এই মাসে জমা",balance:"বকেয়া",madeFor:"প্রাইভেট শিক্ষক ও কোচিং সেন্টারের জন্য",addStudentTitle:"শিক্ষার্থী যোগ করুন",fullName:"শিক্ষার্থীর পুরো নাম *",classBatch:"শ্রেণি / ব্যাচ *",guardianName:"অভিভাবকের নাম",phoneNumber:"অভিভাবকের ফোন",monthlyFeeRupees:"মাসিক ফি (₹)",startDate:"ভর্তির তারিখ",cancel:"বাতিল",saveStudent:"শিক্ষার্থী সংরক্ষণ",recordPaymentTitle:"পেমেন্ট নথিভুক্ত করুন",student:"শিক্ষার্থী *",amount:"পরিমাণ (₹) *",paymentDate:"পেমেন্টের তারিখ",paymentMethod:"পেমেন্ট পদ্ধতি",savePayment:"পেমেন্ট সংরক্ষণ",paid:"সক্রিয়",due:"ফি বকেয়া",edit:"সম্পাদনা",delete:"মুছুন",present:"উপস্থিত",absent:"অনুপস্থিত",unmarked:"চিহ্নিত নয়",markPresent:"উপস্থিত",markAbsent:"অনুপস্থিত",noRecords:"কোনো তথ্য পাওয়া যায়নি।",noStudentsAttendance:"উপস্থিতি নিতে আগে শিক্ষার্থী যোগ করুন।",noStudentsPayment:"পেমেন্টের আগে শিক্ষার্থী যোগ করুন।",confirmDelete:"এই শিক্ষার্থী ও সংশ্লিষ্ট তথ্য মুছে ফেলবেন?",saved:"সফলভাবে সংরক্ষিত হয়েছে।",exported:"ব্যাকআপ ডাউনলোড হয়েছে।",selectStudent:"শিক্ষার্থী নির্বাচন",cash:"নগদ",upi:"ইউপিআই",bank:"ব্যাঙ্ক ট্রান্সফার",other:"অন্যান্য"},
+hi:{tagline:"ट्यूटर प्रबंधन, अब आसान",dashboard:"डैशबोर्ड",students:"विद्यार्थी",attendance:"उपस्थिति",fees:"फीस",pilot:"प्रायोगिक संस्करण",pilotNote:"आपका डेटा इसी डिवाइस के ब्राउज़र में रहता है। नियमित बैकअप लें।",workspace:"आपका कार्यक्षेत्र",welcome:"नमस्कार",export:"डेटा निर्यात",addStudent:"विद्यार्थी जोड़ें",totalStudents:"कुल विद्यार्थी",activeLearners:"आपके रिकॉर्ड में विद्यार्थी",presentToday:"आज उपस्थित",attendanceMarked:"आज दर्ज उपस्थिति",feesCollected:"कुल फीस प्राप्त",allTime:"दर्ज किए गए भुगतान",feesDue:"बकाया फीस",estimatedDues:"अनुमानित मासिक बकाया",quickActions:"त्वरित कार्य",getThingsDone:"आसानी से काम करें",addNewStudent:"नया विद्यार्थी जोड़ें",createProfile:"विद्यार्थी प्रोफ़ाइल बनाएँ",markAttendance:"उपस्थिति दर्ज करें",dailyRegister:"आज की उपस्थिति खोलें",recordPayment:"भुगतान दर्ज करें",updateFee:"फीस रिकॉर्ड अपडेट करें",viewStudents:"विद्यार्थी देखें",searchProfiles:"प्रोफ़ाइल खोजें और प्रबंधित करें",recentStudents:"हाल के विद्यार्थी",viewAll:"सभी देखें",noStudents:"अभी कोई विद्यार्थी नहीं है। पहला विद्यार्थी जोड़ें।",localNotice:"प्रोटोटाइप सूचना: डेटा केवल इसी ब्राउज़र में रहता है। यह डिवाइसों में सिंक नहीं होता और अभिभावकों को संदेश नहीं भेजता।",studentName:"विद्यार्थी",class:"कक्षा / बैच",guardianPhone:"अभिभावक का फोन",monthlyFee:"मासिक फीस",status:"स्थिति",actions:"कार्य",attendanceRegister:"उपस्थिति रजिस्टर",chooseDate:"तारीख चुनें और उपस्थिति दर्ज करें।",attendanceStatus:"उपस्थिति स्थिति",feeRegister:"फीस रजिस्टर",feeSubtitle:"मासिक फीस देखें और भुगतान दर्ज करें।",paidThisMonth:"इस महीने जमा",balance:"बकाया",madeFor:"निजी ट्यूटर और कोचिंग सेंटर के लिए",addStudentTitle:"विद्यार्थी जोड़ें",fullName:"विद्यार्थी का पूरा नाम *",classBatch:"कक्षा / बैच *",guardianName:"अभिभावक का नाम",phoneNumber:"अभिभावक का फोन",monthlyFeeRupees:"मासिक फीस (₹)",startDate:"प्रवेश की तारीख",cancel:"रद्द करें",saveStudent:"विद्यार्थी सहेजें",recordPaymentTitle:"भुगतान दर्ज करें",student:"विद्यार्थी *",amount:"राशि (₹) *",paymentDate:"भुगतान की तारीख",paymentMethod:"भुगतान का तरीका",savePayment:"भुगतान सहेजें",paid:"सक्रिय",due:"फीस बकाया",edit:"बदलें",delete:"हटाएँ",present:"उपस्थित",absent:"अनुपस्थित",unmarked:"चिह्नित नहीं",markPresent:"उपस्थित",markAbsent:"अनुपस्थित",noRecords:"कोई रिकॉर्ड नहीं मिला।",noStudentsAttendance:"उपस्थिति लेने से पहले विद्यार्थी जोड़ें।",noStudentsPayment:"भुगतान दर्ज करने से पहले विद्यार्थी जोड़ें।",confirmDelete:"इस विद्यार्थी और उससे जुड़े स्थानीय रिकॉर्ड हटाएँ?",saved:"सफलतापूर्वक सहेजा गया।",exported:"बैकअप डाउनलोड हो गया।",selectStudent:"विद्यार्थी चुनें",cash:"नकद",upi:"यूपीआई",bank:"बैंक ट्रांसफर",other:"अन्य"}
+};
+const KEY="classpilot_v01_data";
+let data=JSON.parse(localStorage.getItem(KEY)||'{"students":[],"attendance":{},"payments":[]}');
+let lang=localStorage.getItem("classpilot_lang")||"en";
+const $=id=>document.getElementById(id);
+const t=k=>translations[lang][k]||translations.en[k]||k;
+const today=()=>new Date().toISOString().slice(0,10);
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function monthKey(d=today()){return d.slice(0,7)}
+function paidFor(id,month=monthKey()){return data.payments.filter(p=>p.studentId===id&&p.date.slice(0,7)===month).reduce((a,p)=>a+Number(p.amount),0)}
+function setPage(page){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("pageTitle").textContent=t(({dashboard:"welcome",students:"students",attendance:"attendance",fees:"fees"})[page]);if(page==="attendance")renderAttendance();if(page==="students")renderStudents();if(page==="fees")renderFees()}
+function applyLanguage(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t(k))el.textContent=t(k)});$("language").value=lang;render()}
+function render(){
+ $("totalStudents").textContent=data.students.length;
+ const todays=Object.entries(data.attendance[today()]||{});$("presentToday").textContent=todays.filter(x=>x[1]==="present").length;
+ $("feesCollected").textContent=money(data.payments.reduce((a,p)=>a+Number(p.amount),0));
+ $("feesDue").textContent=money(data.students.reduce((a,s)=>a+Math.max(0,Number(s.fee||0)-paidFor(s.id)),0));
+ const recent=[...data.students].slice(-5).reverse();
+ $("recentList").innerHTML=recent.length?recent.map(s=>`<div class="activity-row"><div class="avatar">${esc(s.name.trim().charAt(0).toUpperCase())}</div><div><b>${esc(s.name)}</b><small>${esc(s.batch)} · ${money(s.fee)} / month</small></div></div>`).join(""):`<div class="empty">${t("noStudents")}</div>`;
+ renderStudents();renderAttendance();renderFees();
+}
+function renderStudents(){
+ const q=($("studentSearch")?.value||"").toLowerCase();
+ const rows=data.students.filter(s=>(s.name+" "+s.batch+" "+s.phone).toLowerCase().includes(q));
+ $("studentsBody").innerHTML=rows.length?rows.map(s=>`<tr><td><b>${esc(s.name)}</b><br><span class="muted">${esc(s.guardian||"")}</span></td><td>${esc(s.batch)}</td><td>${esc(s.phone||"—")}</td><td>${money(s.fee)}</td><td><span class="status ${paidFor(s.id)>=Number(s.fee||0)?"paid":"due"}">${paidFor(s.id)>=Number(s.fee||0)?t("paid"):t("due")}</span></td><td><div class="row-actions"><button class="mini" onclick="editStudent('${s.id}')">${t("edit")}</button><button class="mini" onclick="deleteStudent('${s.id}')">${t("delete")}</button></div></td></tr>`).join(""):`<tr><td colspan="6" class="empty">${t("noRecords")}</td></tr>`;
+}
+function renderAttendance(){
+ if(!$("attendanceBody"))return;
+ const d=$("attendanceDate").value||today(),att=data.attendance[d]||{};
+ $("attendanceBody").innerHTML=data.students.length?data.students.map(s=>{const v=att[s.id]||"unmarked";return `<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.batch)}</td><td><span class="status ${v}">${t(v)}</span></td><td><div class="row-actions"><button class="mini" onclick="mark('${s.id}','present')">${t("markPresent")}</button><button class="mini" onclick="mark('${s.id}','absent')">${t("markAbsent")}</button></div></td></tr>`}).join(""):`<tr><td colspan="4" class="empty">${t("noStudentsAttendance")}</td></tr>`;
+}
+function renderFees(){
+ if(!$("feesBody"))return;
+ $("feesBody").innerHTML=data.students.length?data.students.map(s=>{const paid=paidFor(s.id),balance=Math.max(0,Number(s.fee||0)-paid);return `<tr><td><b>${esc(s.name)}</b></td><td>${money(s.fee)}</td><td>${money(paid)}</td><td><span class="status ${balance===0?"paid":"due"}">${money(balance)}</span></td><td><button class="mini" onclick="openPayment('${s.id}')">${t("recordPayment")}</button></td></tr>`}).join(""):`<tr><td colspan="5" class="empty">${t("noRecords")}</td></tr>`;
+}
+function mark(id,status){const d=$("attendanceDate").value||today();data.attendance[d]=data.attendance[d]||{};data.attendance[d][id]=status;save()}
+function deleteStudent(id){if(!confirm(t("confirmDelete")))return;data.students=data.students.filter(s=>s.id!==id);data.payments=data.payments.filter(p=>p.studentId!==id);Object.values(data.attendance).forEach(a=>delete a[id]);save()}
+function editStudent(id){const s=data.students.find(x=>x.id===id);if(!s)return;$("sName").value=s.name;$("sClass").value=s.batch;$("sGuardian").value=s.guardian||"";$("sPhone").value=s.phone||"";$("sFee").value=s.fee||0;$("sDate").value=s.joined||"";$("studentForm").dataset.edit=id;$("studentModal").classList.add("open")}
+function openStudent(){ $("studentForm").reset();$("sDate").value=today();delete $("studentForm").dataset.edit;$("studentModal").classList.add("open")}
+function openPayment(id){if(!data.students.length){alert(t("noStudentsPayment"));return} $("pStudent").innerHTML=data.students.map(s=>`<option value="${s.id}">${esc(s.name)} — ${esc(s.batch)}</option>`).join("");if(id)$("pStudent").value=id;$("pAmount").value=id?Math.max(0,Number(data.students.find(s=>s.id===id)?.fee||0)-paidFor(id)): "";$("pDate").value=today();$("paymentModal").classList.add("open")}
+function exportData(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="classpilot-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href);alert(t("exported"))}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.goto)));
+document.querySelectorAll("[data-action]").forEach(b=>b.addEventListener("click",()=>{const a=b.dataset.action;if(a==="student")openStudent();if(a==="payment")openPayment();if(a==="attendance")setPage("attendance");if(a==="students")setPage("students")}));
+$("addTop").onclick=$("addStudentBtn").onclick=openStudent;
+$("recordPaymentBtn").onclick=()=>openPayment();
+$("studentSearch").addEventListener("input",renderStudents);
+$("attendanceDate").value=today();$("attendanceDate").addEventListener("change",renderAttendance);
+$("exportBtn").onclick=exportData;
+$("language").value=lang;$("language").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("classpilot_lang",lang);applyLanguage()});
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest(".modal-backdrop").classList.remove("open")));
+$("studentForm").addEventListener("submit",e=>{e.preventDefault();const id=e.currentTarget.dataset.edit;const s={id:id||crypto.randomUUID(),name:$("sName").value.trim(),batch:$("sClass").value.trim(),guardian:$("sGuardian").value.trim(),phone:$("sPhone").value.trim(),fee:Number($("sFee").value||0),joined:$("sDate").value||today()};if(id){const i=data.students.findIndex(x=>x.id===id);data.students[i]=s}else data.students.push(s);$("studentModal").classList.remove("open");e.currentTarget.reset();delete e.currentTarget.dataset.edit;save()});
+$("paymentForm").addEventListener("submit",e=>{e.preventDefault();data.payments.push({id:crypto.randomUUID(),studentId:$("pStudent").value,amount:Number($("pAmount").value),date:$("pDate").value,method:$("pMethod").value});$("paymentModal").classList.remove("open");e.currentTarget.reset();save()});
+applyLanguage();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body>
+</html>
